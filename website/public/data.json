@@ -1,0 +1,612 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 47 of 47 cohort models, the median log10 error is 0.0820 for the Newton prediction and 0.1147 for the vote-count control, a gap of 0.0327.",
+   "display_values": [
+    "47",
+    "0.0820",
+    "0.1147",
+    "0.0327"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The registered target was a gap of at least 0.05, so it is missed by 0.017.",
+   "display_values": [
+    "0.05",
+    "0.017"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Newton is better for 30 models and the control for 12, with 5 ties; 42 discordant pairs, two-sided sign test p = 0.0079.",
+   "display_values": [
+    "30",
+    "12",
+    "5",
+    "42",
+    "0.0079"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The median paired difference is -0.0247, inside the registered 0.05 tie margin.",
+   "display_values": [
+    "-0.0247",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The per-vote gap shift is positive for 47 of 47 models, and 0 of 47 climbs hit the 400,000-interaction cap.",
+   "display_values": [
+    "47",
+    "0",
+    "400,000"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The first validation, of the sealed run, failed: its fit stopped early (largest gradient 0.011), 2 of 47 ranks were off and the control constant was 0.0025383 instead of 0.0025452.",
+   "display_values": [
+    "0.011",
+    "2",
+    "47",
+    "0.0025383",
+    "0.0025452"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The sealed run reported a gap of 0.0561 (Newton 0.0671, control 0.1232); it is superseded by the converged-fit amendment.",
+   "display_values": [
+    "0.0561",
+    "0.0671",
+    "0.1232"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "In the amended run, every one of 2,323 fits ended with a largest gradient of at most 3.0e-12.",
+   "display_values": [
+    "2,323",
+    "3.0e-12"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The amended-run validation passed 25 of 25 checks and rejected 8 of 8 planted corruptions; a clean rerun matched on 47 of 47 rows and 8 of 8 baseline cells.",
+   "display_values": [
+    "25",
+    "8",
+    "47"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The data matches the paper: 1,670,250 of 1,670,250 votes and 477,322 of 477,322 judges.",
+   "display_values": [
+    "1,670,250",
+    "477,322"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "llama-13b needs 92 votes to climb 1 place (paper 126) and 326 for 4 places (paper 381).",
+   "display_values": [
+    "92",
+    "126",
+    "326",
+    "381",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "claude-3-5-sonnet-20240620 needs 737 votes to climb 1 place (paper 322) and does not reach 4 places in 400,000 interactions (paper 3,127); the paper's rank and pair-sampling rules are not stated, so this is a difference in setup.",
+   "display_values": [
+    "737",
+    "322",
+    "400,000",
+    "3,127",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "One simulation seed per model; seed spread per cohort cell is unrun.",
+   "display_values": [
+    "1"
+   ]
+  }
+ ],
+ "source": {
+  "path": "results/amendment-1/extension/extension.json",
+  "sha256": "7262a2d1df768df715c2e6684b01cfcd075098e35a627a12f77caae2d86666e9",
+  "validation": "results/amendment-1-validation.json"
+ },
+ "row_claim_ids": [
+  "C1",
+  "C2",
+  "C3"
+ ],
+ "margin_log10": 0.05,
+ "rows": [
+  {
+   "model": "gemini-1.5-pro-exp-0801",
+   "rank": 2,
+   "votes_sim": 1716,
+   "interactions": 118000,
+   "newton": 1765.3,
+   "control": 855.0,
+   "err_newton": 0.0123,
+   "err_control": -0.3026
+  },
+  {
+   "model": "gpt-4o-2024-05-13",
+   "rank": 3,
+   "votes_sim": 3956,
+   "interactions": 267000,
+   "newton": 4614.9,
+   "control": 2484.0,
+   "err_newton": 0.0669,
+   "err_control": -0.2021
+  },
+  {
+   "model": "gemini-advanced-0514",
+   "rank": 6,
+   "votes_sim": 1002,
+   "interactions": 70000,
+   "newton": 1104.3,
+   "control": 622.6,
+   "err_newton": 0.0422,
+   "err_control": -0.2067
+  },
+  {
+   "model": "llama-3.1-405b-instruct",
+   "rank": 7,
+   "votes_sim": 247,
+   "interactions": 17000,
+   "newton": 232.0,
+   "control": 134.2,
+   "err_newton": -0.0273,
+   "err_control": -0.2649
+  },
+  {
+   "model": "gpt-4o-2024-08-06",
+   "rank": 8,
+   "votes_sim": 99,
+   "interactions": 7000,
+   "newton": 87.4,
+   "control": 48.4,
+   "err_newton": -0.0539,
+   "err_control": -0.3104
+  },
+  {
+   "model": "gemini-1.5-pro-api-0514",
+   "rank": 9,
+   "votes_sim": 425,
+   "interactions": 31000,
+   "newton": 491.7,
+   "control": 294.5,
+   "err_newton": 0.0633,
+   "err_control": -0.1593
+  },
+  {
+   "model": "gpt-4-1106-preview",
+   "rank": 12,
+   "votes_sim": 1660,
+   "interactions": 114000,
+   "newton": 2008.4,
+   "control": 1266.0,
+   "err_newton": 0.0827,
+   "err_control": -0.1177
+  },
+  {
+   "model": "mistral-large-2407",
+   "rank": 13,
+   "votes_sim": 23,
+   "interactions": 2000,
+   "newton": 9.8,
+   "control": 6.0,
+   "err_newton": -0.3723,
+   "err_control": -0.5861
+  },
+  {
+   "model": "athene-70b-0725",
+   "rank": 14,
+   "votes_sim": 60,
+   "interactions": 5000,
+   "newton": 45.1,
+   "control": 26.0,
+   "err_newton": -0.1239,
+   "err_control": -0.3636
+  },
+  {
+   "model": "claude-3-opus-20240229",
+   "rank": 15,
+   "votes_sim": 660,
+   "interactions": 45000,
+   "newton": 1130.5,
+   "control": 840.2,
+   "err_newton": 0.2337,
+   "err_control": 0.1048
+  },
+  {
+   "model": "llama-3.1-70b-instruct",
+   "rank": 16,
+   "votes_sim": 107,
+   "interactions": 7000,
+   "newton": 101.7,
+   "control": 62.8,
+   "err_newton": -0.022,
+   "err_control": -0.2314
+  },
+  {
+   "model": "yi-large-preview",
+   "rank": 18,
+   "votes_sim": 1047,
+   "interactions": 74000,
+   "newton": 1186.1,
+   "control": 756.9,
+   "err_newton": 0.0542,
+   "err_control": -0.1409
+  },
+  {
+   "model": "reka-core-20240722",
+   "rank": 19,
+   "votes_sim": 359,
+   "interactions": 26000,
+   "newton": 332.9,
+   "control": 215.6,
+   "err_newton": -0.0327,
+   "err_control": -0.2214
+  },
+  {
+   "model": "claude-3-sonnet-20240229",
+   "rank": 29,
+   "votes_sim": 1558,
+   "interactions": 109000,
+   "newton": 2162.1,
+   "control": 1492.9,
+   "err_newton": 0.1423,
+   "err_control": -0.0185
+  },
+  {
+   "model": "reka-flash-20240722",
+   "rank": 30,
+   "votes_sim": 12,
+   "interactions": 1000,
+   "newton": 4.9,
+   "control": 3.5,
+   "err_newton": -0.3851,
+   "err_control": -0.5301
+  },
+  {
+   "model": "reka-core-20240501",
+   "rank": 31,
+   "votes_sim": 247,
+   "interactions": 17000,
+   "newton": 274.6,
+   "control": 219.5,
+   "err_newton": 0.046,
+   "err_control": -0.0513
+  },
+  {
+   "model": "command-r-plus",
+   "rank": 32,
+   "votes_sim": 2147,
+   "interactions": 149000,
+   "newton": 2778.7,
+   "control": 1967.1,
+   "err_newton": 0.112,
+   "err_control": -0.038
+  },
+  {
+   "model": "gemma-2-9b-it",
+   "rank": 33,
+   "votes_sim": 258,
+   "interactions": 17000,
+   "newton": 221.7,
+   "control": 164.8,
+   "err_newton": -0.0658,
+   "err_control": -0.1946
+  },
+  {
+   "model": "qwen1.5-110b-chat",
+   "rank": 43,
+   "votes_sim": 84,
+   "interactions": 5000,
+   "newton": 78.9,
+   "control": 64.5,
+   "err_newton": -0.0272,
+   "err_control": -0.1147
+  },
+  {
+   "model": "reka-flash-21b-20240226-online",
+   "rank": 46,
+   "votes_sim": 64,
+   "interactions": 5000,
+   "newton": 60.5,
+   "control": 49.5,
+   "err_newton": -0.0247,
+   "err_control": -0.112
+  },
+  {
+   "model": "command-r",
+   "rank": 49,
+   "votes_sim": 80,
+   "interactions": 5000,
+   "newton": 45.5,
+   "control": 42.9,
+   "err_newton": -0.2455,
+   "err_control": -0.2702
+  },
+  {
+   "model": "mistral-medium",
+   "rank": 50,
+   "votes_sim": 94,
+   "interactions": 7000,
+   "newton": 89.0,
+   "control": 75.3,
+   "err_newton": -0.0237,
+   "err_control": -0.0962
+  },
+  {
+   "model": "reka-flash-21b-20240226",
+   "rank": 51,
+   "votes_sim": 14,
+   "interactions": 1000,
+   "newton": 10.6,
+   "control": 9.1,
+   "err_newton": -0.119,
+   "err_control": -0.1858
+  },
+  {
+   "model": "mixtral-8x22b-instruct-v0.1",
+   "rank": 53,
+   "votes_sim": 91,
+   "interactions": 5000,
+   "newton": 71.5,
+   "control": 61.1,
+   "err_newton": -0.1049,
+   "err_control": -0.1727
+  },
+  {
+   "model": "gemini-pro-dev-api",
+   "rank": 55,
+   "votes_sim": 50,
+   "interactions": 3000,
+   "newton": 29.8,
+   "control": 26.7,
+   "err_newton": -0.2241,
+   "err_control": -0.2729
+  },
+  {
+   "model": "claude-2.1",
+   "rank": 62,
+   "votes_sim": 47,
+   "interactions": 3000,
+   "newton": 43.9,
+   "control": 42.3,
+   "err_newton": -0.0297,
+   "err_control": -0.0456
+  },
+  {
+   "model": "mixtral-8x7b-instruct-v0.1",
+   "rank": 64,
+   "votes_sim": 790,
+   "interactions": 58000,
+   "newton": 595.1,
+   "control": 567.1,
+   "err_newton": -0.123,
+   "err_control": -0.1439
+  },
+  {
+   "model": "yi-34b-chat",
+   "rank": 65,
+   "votes_sim": 138,
+   "interactions": 9000,
+   "newton": 117.7,
+   "control": 110.5,
+   "err_newton": -0.0692,
+   "err_control": -0.0966
+  },
+  {
+   "model": "gemini-pro",
+   "rank": 67,
+   "votes_sim": 20,
+   "interactions": 1000,
+   "newton": 12.2,
+   "control": 11.4,
+   "err_newton": -0.213,
+   "err_control": -0.2449
+  },
+  {
+   "model": "dbrx-instruct-preview",
+   "rank": 72,
+   "votes_sim": 223,
+   "interactions": 15000,
+   "newton": 219.6,
+   "control": 209.6,
+   "err_newton": -0.0067,
+   "err_control": -0.0269
+  },
+  {
+   "model": "openchat-3.5-0106",
+   "rank": 76,
+   "votes_sim": 68,
+   "interactions": 5000,
+   "newton": 55.4,
+   "control": 54.9,
+   "err_newton": -0.0889,
+   "err_control": -0.093
+  },
+  {
+   "model": "llama2-70b-steerlm-chat",
+   "rank": 82,
+   "votes_sim": 35,
+   "interactions": 2000,
+   "newton": 27.3,
+   "control": 27.8,
+   "err_newton": -0.1074,
+   "err_control": -0.0995
+  },
+  {
+   "model": "mistral-7b-instruct-v0.2",
+   "rank": 87,
+   "votes_sim": 119,
+   "interactions": 8000,
+   "newton": 109.1,
+   "control": 119.6,
+   "err_newton": -0.0378,
+   "err_control": 0.0023
+  },
+  {
+   "model": "qwen1.5-7b-chat",
+   "rank": 88,
+   "votes_sim": 32,
+   "interactions": 2000,
+   "newton": 23.6,
+   "control": 25.2,
+   "err_newton": -0.1331,
+   "err_control": -0.1034
+  },
+  {
+   "model": "solar-10.7b-instruct-v1.0",
+   "rank": 94,
+   "votes_sim": 20,
+   "interactions": 1000,
+   "newton": 1.2,
+   "control": 1.3,
+   "err_newton": -1.2085,
+   "err_control": -1.1903
+  },
+  {
+   "model": "zephyr-7b-beta",
+   "rank": 96,
+   "votes_sim": 188,
+   "interactions": 12000,
+   "newton": 155.6,
+   "control": 152.0,
+   "err_newton": -0.082,
+   "err_control": -0.0923
+  },
+  {
+   "model": "pplx-7b-online",
+   "rank": 98,
+   "votes_sim": 16,
+   "interactions": 1000,
+   "newton": 14.4,
+   "control": 16.4,
+   "err_newton": -0.0468,
+   "err_control": 0.011
+  },
+  {
+   "model": "codellama-34b-instruct",
+   "rank": 100,
+   "votes_sim": 12,
+   "interactions": 1000,
+   "newton": 5.4,
+   "control": 6.4,
+   "err_newton": -0.3457,
+   "err_control": -0.271
+  },
+  {
+   "model": "guanaco-33b",
+   "rank": 108,
+   "votes_sim": 19,
+   "interactions": 1000,
+   "newton": 13.4,
+   "control": 16.3,
+   "err_newton": -0.1507,
+   "err_control": -0.0667
+  },
+  {
+   "model": "olmo-7b-instruct",
+   "rank": 111,
+   "votes_sim": 38,
+   "interactions": 2000,
+   "newton": 24.8,
+   "control": 33.0,
+   "err_newton": -0.1845,
+   "err_control": -0.0607
+  },
+  {
+   "model": "mistral-7b-instruct",
+   "rank": 112,
+   "votes_sim": 144,
+   "interactions": 9000,
+   "newton": 129.3,
+   "control": 165.6,
+   "err_newton": -0.0466,
+   "err_control": 0.0607
+  },
+  {
+   "model": "vicuna-7b",
+   "rank": 113,
+   "votes_sim": 50,
+   "interactions": 4000,
+   "newton": 44.4,
+   "control": 56.2,
+   "err_newton": -0.0514,
+   "err_control": 0.0509
+  },
+  {
+   "model": "palm-2",
+   "rank": 114,
+   "votes_sim": 38,
+   "interactions": 3000,
+   "newton": 29.5,
+   "control": 34.3,
+   "err_newton": -0.1104,
+   "err_control": -0.0443
+  },
+  {
+   "model": "gemma-2b-it",
+   "rank": 115,
+   "votes_sim": 147,
+   "interactions": 10000,
+   "newton": 122.2,
+   "control": 175.8,
+   "err_newton": -0.0802,
+   "err_control": 0.0776
+  },
+  {
+   "model": "qwen1.5-4b-chat",
+   "rank": 116,
+   "votes_sim": 30,
+   "interactions": 2000,
+   "newton": 16.4,
+   "control": 23.3,
+   "err_newton": -0.2635,
+   "err_control": -0.1105
+  },
+  {
+   "model": "chatglm3-6b",
+   "rank": 118,
+   "votes_sim": 80,
+   "interactions": 6000,
+   "newton": 68.5,
+   "control": 107.7,
+   "err_newton": -0.0676,
+   "err_control": 0.129
+  },
+  {
+   "model": "fastchat-t5-3b",
+   "rank": 126,
+   "votes_sim": 91,
+   "interactions": 6000,
+   "newton": 73.6,
+   "control": 117.3,
+   "err_newton": -0.0924,
+   "err_control": 0.1103
+  }
+ ],
+ "data_sha256": "6a6047ecb586fb35e86759affda83345cd6983dda603fab6468a6c009a565e8f"
+}

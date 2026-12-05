@@ -1,0 +1,11 @@
+{
+ "n_cohort": 47,
+ "n_usable": 47,
+ "control_constant": 0.0025451632046363643,
+ "median_abs_log10_err_newton": 0.08204351542589752,
+ "median_abs_log10_err_control": 0.11472448739276421,
+ "median_paired_diff": -0.024729723248720692,
+ "newton_better": 30,
+ "control_better": 12,
+ "margin_log10": 0.05
+}

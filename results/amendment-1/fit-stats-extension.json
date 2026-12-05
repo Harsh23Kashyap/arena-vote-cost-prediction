@@ -1,0 +1,6 @@
+{
+ "grad_tol": 1e-08,
+ "fits": 1316,
+ "max_grad_seen": 3.0378828346551817e-12,
+ "newton_steps": 1316
+}

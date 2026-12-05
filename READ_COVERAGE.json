@@ -1,0 +1,56 @@
+{
+  "paper": {
+    "title": "Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards",
+    "version": "arXiv 2501.07493v1",
+    "url": "https://arxiv.org/abs/2501.07493v1",
+    "pdf_sha256": "d3e150f07ed2f29f028cf3e2cfb7d94d58b744839619fcdf1634da63c41c82d0"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2.1 Threat model and problem formulation",
+    "2.2 Target model detector",
+    "2.3 Experimental setup",
+    "3 Estimating the number of adversarial votes (3.1 setup, 3.2 results)",
+    "4.1 Estimating the cost of attack",
+    "6 Discussion",
+    "7 Conclusions",
+    "A.4 Simulation testbed",
+    "B.2 Adversarial vote ablations (Tables 8 and 9)"
+  ],
+  "pages_total": 21,
+  "pages_read": 9,
+  "pages_skimmed": 12,
+  "pages_read_list": [1, 2, 3, 6, 7, 12, 19, 20, 21],
+  "pages_skimmed_list": [4, 5, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18],
+  "figures_total": 15,
+  "figures_inspected": [
+    "Table 4 (page 7, rendered as image and read from LaTeX source)",
+    "Table 5 (page 7, rendered as image and read from LaTeX source)",
+    "Table 8 (LaTeX source, tables/app_ablation_acc_bottom.tex)",
+    "Table 9 (LaTeX source, tables/app_ablation_null_action.tex, header read)",
+    "Figure 1 (page 2, caption read)"
+  ],
+  "code": {
+    "repo": "https://github.com/lm-sys/FastChat",
+    "commit": "587d5cfa1609a43d192cedb8441cac3c17db105d",
+    "license": "Apache-2.0",
+    "files_read": [
+      {"path": "fastchat/serve/monitor/rating_systems.py (lines 1-64 and 165-218)", "lines": 118}
+    ]
+  },
+  "excluded": [
+    {"path": "Section 2.4 detector results and Figures 2-3", "reason": "Not reproduced; needs API generations from 22 models. Skimmed for the 95% accuracy figure the simulation assumes."},
+    {"path": "Sections 4.2-4.3 mitigations and Figures 4-6", "reason": "Not reproduced at express depth; skimmed."},
+    {"path": "Section 5 related work, references, ethics, contribution statement", "reason": "Skimmed."},
+    {"path": "FastChat elo_analysis.py and the rest of the repo", "reason": "Outside the reproduced code path."}
+  ],
+  "open_questions": [
+    "How the simulated attacker's interactions sample model pairs: uniform over all pairs, or matching the historical sampling rates.",
+    "Whether an adversarial vote is a win only or can be a tie, and how a 5% false positive is voted.",
+    "Whether ranks come from point estimates of Bradley-Terry scores or from bootstrap confidence intervals, and whether style control is applied.",
+    "Which deduplication produced 1,670,250 votes, and how close the public 20240814 battle file is to it.",
+    "Interactions are reported in steps of 1,000 (the refit interval) while votes are exact; how votes were counted between refits."
+  ]
+}

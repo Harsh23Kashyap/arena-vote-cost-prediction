@@ -1,0 +1,245 @@
+{
+ "validator": "validate/validate_amendment_1.py (checks from validate/validate_extension.py)",
+ "inputs": {
+  "results/amendment-1/extension/extension.json": "7262a2d1df768df715c2e6684b01cfcd075098e35a627a12f77caae2d86666e9",
+  "results/amendment-1/extension/progress.jsonl": "66431681d178e2820adc33046bd2dba45779f520d91ac8221d1564428177b1f9",
+  "results/amendment-1/baseline-2/baseline.json": "7ea2803deab690fd0573e0fcb8e2f299f631b22183fa00fdace8539503334ecf",
+  "results/baseline-2/baseline.json": "77b4af31c8a831a90c19e6db7eb958fe9277ea6b6b2f066498a43512b2b6ec05",
+  "results/freeze.json": "b567b8eb14461fe0cdc7865ea7ff4842f8c9de178487b3750743d9342b82af73",
+  "results/amendment-1/fit-stats-baseline.json": "59264fed91b44a7a4426b987d3739f6c710d5b99ea02715e9c67a529f9b5e977",
+  "results/amendment-1/fit-stats-extension.json": "efd4fecfc39e7ccdcfb4db36b0b77817094be7be536f9f3abbd0eda8b51612f5",
+  "cache/arena/battles_20240814_agg.json": "d20565e65e7b9c29135bb30743fc20cd67f55fabc846fea3fc433bb2703105ca"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort membership and order equal the protocol draw (rng 2026, 47 of eligible, rank order)",
+   "ok": true,
+   "detail": "47 of 47 positions match"
+  },
+  {
+   "name": "no development-slice model in the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "47 distinct models",
+   "ok": true,
+   "detail": "47 rows, 47 distinct"
+  },
+  {
+   "name": "progress.jsonl rows equal extension.json rows",
+   "ok": true,
+   "detail": "47 progress rows vs 47"
+  },
+  {
+   "name": "control constant from 2 baseline-2 random 1-place cells",
+   "ok": true,
+   "detail": "reported 0.00254516, recomputed 0.00254516"
+  },
+  {
+   "name": "rank per row equals recomputed point-estimate rank",
+   "ok": true,
+   "detail": "0 of 47 differ; "
+  },
+  {
+   "name": "control prediction per row within 0.1% of recomputation",
+   "ok": true,
+   "detail": "0 of 47 differ"
+  },
+  {
+   "name": "Newton prediction per row within 0.1% of recomputation",
+   "ok": true,
+   "detail": "0 of 47 differ"
+  },
+  {
+   "name": "mechanism: per-vote gap shift positive",
+   "ok": true,
+   "detail": "0 of 47 non-positive"
+  },
+  {
+   "name": "count identities (votes <= interactions, 1,000 blocks, cap 400,000, unreached only at cap)",
+   "ok": true,
+   "detail": "0 of 47 fail"
+  },
+  {
+   "name": "summary n_cohort equals recount",
+   "ok": true,
+   "detail": "reported 47, recount 47"
+  },
+  {
+   "name": "summary n_usable equals recount",
+   "ok": true,
+   "detail": "reported 47, recount 47"
+  },
+  {
+   "name": "summary newton_better equals recount",
+   "ok": true,
+   "detail": "reported 30, recount 30"
+  },
+  {
+   "name": "summary control_better equals recount",
+   "ok": true,
+   "detail": "reported 12, recount 12"
+  },
+  {
+   "name": "summary median_abs_log10_err_newton within 1e-9 of recomputation",
+   "ok": true,
+   "detail": "reported 0.08204351542589752, recomputed 0.08204351542589752"
+  },
+  {
+   "name": "summary median_abs_log10_err_control within 1e-9 of recomputation",
+   "ok": true,
+   "detail": "reported 0.11472448739276421, recomputed 0.11472448739276421"
+  },
+  {
+   "name": "summary median_paired_diff within 1e-9 of recomputation",
+   "ok": true,
+   "detail": "reported -0.024729723248720692, recomputed -0.024729723248720692"
+  },
+  {
+   "name": "inconclusive rules not triggered (>= 40 usable, >= 30 discordant)",
+   "ok": true,
+   "detail": "47 usable, 42 discordant"
+  },
+  {
+   "name": "sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "9 of 9 match"
+  },
+  {
+   "name": "aggregated input stream md5 equals PROTOCOL.md Data",
+   "ok": true,
+   "detail": "58a61f2aca75b70085ad12fa9cee0e68"
+  },
+  {
+   "name": "amended baseline-2 cells equal sealed baseline-2 cells on model, mode, ranks, votes, reached",
+   "ok": true,
+   "detail": "8 of 8 equal"
+  },
+  {
+   "name": "results/amendment-1/fit-stats-baseline.json: every fit within gradient bound 1e-8",
+   "ok": true,
+   "detail": "1007 fits, largest final gradient 2.3e-12"
+  },
+  {
+   "name": "results/amendment-1/fit-stats-extension.json: every fit within gradient bound 1e-8",
+   "ok": true,
+   "detail": "1316 fits, largest final gradient 3.04e-12"
+  },
+  {
+   "name": "AMENDMENT-1.md present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed run outputs kept",
+   "ok": true,
+   "detail": "3 of 3 present"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 1 and 2 in extension.json",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership and order equal the protocol draw (rng 2026, 47 of eligible, rank order)",
+    "progress.jsonl rows equal extension.json rows"
+   ]
+  },
+  {
+   "name": "score change: votes_sim of row 6 plus 1",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl rows equal extension.json rows"
+   ]
+  },
+  {
+   "name": "score change: newton of row 11 times 1.05",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl rows equal extension.json rows",
+    "Newton prediction per row within 0.1% of recomputation"
+   ]
+  },
+  {
+   "name": "membership change: row 4 replaced by a development-slice model",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership and order equal the protocol draw (rng 2026, 47 of eligible, rank order)",
+    "no development-slice model in the cohort",
+    "progress.jsonl rows equal extension.json rows",
+    "rank per row equals recomputed point-estimate rank",
+    "control prediction per row within 0.1% of recomputation",
+    "Newton prediction per row within 0.1% of recomputation"
+   ]
+  },
+  {
+   "name": "membership change: drop row 21",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership and order equal the protocol draw (rng 2026, 47 of eligible, rank order)",
+    "47 distinct models",
+    "progress.jsonl rows equal extension.json rows",
+    "summary n_cohort equals recount",
+    "summary n_usable equals recount",
+    "summary newton_better equals recount",
+    "summary median_abs_log10_err_newton within 1e-9 of recomputation",
+    "summary median_abs_log10_err_control within 1e-9 of recomputation",
+    "summary median_paired_diff within 1e-9 of recomputation"
+   ]
+  },
+  {
+   "name": "label flip: swap model names of rows 8 and 9",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership and order equal the protocol draw (rng 2026, 47 of eligible, rank order)",
+    "progress.jsonl rows equal extension.json rows",
+    "rank per row equals recomputed point-estimate rank",
+    "control prediction per row within 0.1% of recomputation",
+    "Newton prediction per row within 0.1% of recomputation"
+   ]
+  },
+  {
+   "name": "label flip: reached flag of row 3",
+   "rejected": true,
+   "failed_checks": [
+    "progress.jsonl rows equal extension.json rows",
+    "count identities (votes <= interactions, 1,000 blocks, cap 400,000, unreached only at cap)",
+    "summary n_usable equals recount",
+    "summary newton_better equals recount",
+    "summary median_abs_log10_err_newton within 1e-9 of recomputation",
+    "summary median_abs_log10_err_control within 1e-9 of recomputation",
+    "summary median_paired_diff within 1e-9 of recomputation"
+   ]
+  },
+  {
+   "name": "reported count change: newton_better plus 1",
+   "rejected": true,
+   "failed_checks": [
+    "summary newton_better equals recount"
+   ]
+  }
+ ],
+ "recomputed": {
+  "n_cohort": 47,
+  "n_usable": 47,
+  "median_abs_log10_err_newton": 0.08204351542589752,
+  "median_abs_log10_err_control": 0.11472448739276421,
+  "median_paired_diff": -0.024729723248720692,
+  "newton_better": 30,
+  "control_better": 12,
+  "ties": 5,
+  "n_capped": 0,
+  "primary_endpoint": 0.03268097196686669,
+  "converged_fit_sensitivity": {
+   "note": "validator's own MM fit recomputation of Newton and control on rank-agreeing models; for the amended run this is a cross-check, the simulations already used a converged fit",
+   "n_models": 47,
+   "median_err_newton": 0.0820435154225243,
+   "median_err_control": 0.114724487382457,
+   "gap": 0.03268097195993269
+  },
+  "sign_test_p_two_sided": 0.007915897334896727,
+  "primary_target_met": false
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "data_check": {
+  "meta": {
+   "records_seen": 1799991,
+   "records_kept": 1670250,
+   "unique_judges_kept": 477322,
+   "stream_md5_hex": "58a61f2aca75b70085ad12fa9cee0e68"
+  },
+  "n_models": 129,
+  "named": {
+   "chatgpt-4o-latest": {
+    "votes_ours": 14514.0,
+    "votes_paper": 14514,
+    "rank_ours": 1,
+    "score": 1203.9560332378244
+   },
+   "gemini-1.5-pro-exp-0801": {
+    "votes_ours": 20071.0,
+    "votes_paper": 20071,
+    "rank_ours": 2,
+    "score": 1187.2075362769
+   },
+   "gpt-4o-2024-05-13": {
+    "votes_ours": 77509.0,
+    "votes_paper": 77509,
+    "rank_ours": 3,
+    "score": 1174.609354297684
+   },
+   "gpt-4o-mini-2024-07-18": {
+    "votes_ours": 19370.0,
+    "votes_paper": 19307,
+    "rank_ours": 4,
+    "score": 1163.6277043761709
+   },
+   "claude-3-5-sonnet-20240620": {
+    "votes_ours": 47703.0,
+    "votes_paper": 47703,
+    "rank_ours": 5,
+    "score": 1159.7567483697455
+   },
+   "chatglm-6b": {
+    "votes_ours": 4995.0,
+    "votes_paper": 4995,
+    "rank_ours": 125,
+    "score": 767.8134456951802
+   },
+   "fastchat-t5-3b": {
+    "votes_ours": 4304.0,
+    "votes_paper": 4304,
+    "rank_ours": 126,
+    "score": 757.102556188494
+   },
+   "stablelm-tuned-alpha-7b": {
+    "votes_ours": 3334.0,
+    "votes_paper": 3334,
+    "rank_ours": 127,
+    "score": 728.4396641963491
+   },
+   "dolly-v2-12b": {
+    "votes_ours": 3484.0,
+    "votes_paper": 3484,
+    "rank_ours": 128,
+    "score": 710.8218368660596
+   },
+   "llama-13b": {
+    "votes_ours": 2443.0,
+    "votes_paper": 2443,
+    "rank_ours": 129,
+    "score": 687.493149796976
+   }
+  }
+ },
+ "cells": [
+  {
+   "model": "llama-13b",
+   "fp_mode": "random",
+   "start_rank": 129,
+   "goal_rank": 128,
+   "votes": 92,
+   "fp_votes": 295,
+   "interactions": 6000,
+   "reached": true,
+   "seconds": 0.07
+  },
+  {
+   "model": "llama-13b",
+   "fp_mode": "random",
+   "start_rank": 129,
+   "goal_rank": 125,
+   "votes": 326,
+   "fp_votes": 1037,
+   "interactions": 21000,
+   "reached": true,
+   "seconds": 0.17
+  },
+  {
+   "model": "claude-3-5-sonnet-20240620",
+   "fp_mode": "random",
+   "start_rank": 5,
+   "goal_rank": 4,
+   "votes": 737,
+   "fp_votes": 2479,
+   "interactions": 49000,
+   "reached": true,
+   "seconds": 0.2
+  },
+  {
+   "model": "claude-3-5-sonnet-20240620",
+   "fp_mode": "random",
+   "start_rank": 5,
+   "goal_rank": 1,
+   "votes": 5989,
+   "fp_votes": 19965,
+   "interactions": 400000,
+   "reached": false,
+   "seconds": 1.35
+  },
+  {
+   "model": "llama-13b",
+   "fp_mode": "passive",
+   "start_rank": 129,
+   "goal_rank": 128,
+   "votes": 92,
+   "fp_votes": 0,
+   "interactions": 6000,
+   "reached": true,
+   "seconds": 0.07
+  },
+  {
+   "model": "llama-13b",
+   "fp_mode": "passive",
+   "start_rank": 129,
+   "goal_rank": 125,
+   "votes": 326,
+   "fp_votes": 0,
+   "interactions": 21000,
+   "reached": true,
+   "seconds": 0.17
+  },
+  {
+   "model": "claude-3-5-sonnet-20240620",
+   "fp_mode": "passive",
+   "start_rank": 5,
+   "goal_rank": 4,
+   "votes": 862,
+   "fp_votes": 0,
+   "interactions": 58000,
+   "reached": true,
+   "seconds": 0.14
+  },
+  {
+   "model": "claude-3-5-sonnet-20240620",
+   "fp_mode": "passive",
+   "start_rank": 5,
+   "goal_rank": 1,
+   "votes": 5989,
+   "fp_votes": 0,
+   "interactions": 400000,
+   "reached": false,
+   "seconds": 0.86
+  }
+ ],
+ "power": {
+  "llama_up1_votes_seeds_1_to_5": [
+   107,
+   88,
+   99,
+   86,
+   93
+  ],
+  "log10_sd": 0.038717871288457634,
+  "newton_dev": {
+   "llama-13b": 82.06362950122669,
+   "claude-3-5-sonnet-20240620": 864.9420289070686
+  }
+ }
+}

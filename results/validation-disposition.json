@@ -1,0 +1,10 @@
+{
+ "superseded": [
+  {
+   "record": "extension-validation.json",
+   "superseded_by": "amendment-1-validation.json",
+   "amendment": "AMENDMENT-1.md",
+   "reason": "The sealed fit_bt (L-BFGS-B, gtol 1e-9) stopped before the Bradley-Terry maximum (max gradient 0.011), so 2 of 47 cohort ranks and the control constant (0.0025383 vs 0.0025452) differed from a converged fit. AMENDMENT-1 reran baseline-2 and the cohort with a converged fit (every fit max gradient at most 3.0e-12); its validation passed 25 of 25 checks and rejected 8 of 8 corruptions. The first record is kept unedited and still reads passed false."
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Leaderboard climb costs: a check of a vote-manipulation study</title>
+  <meta name="description" content="An independent replay of how many targeted votes lift a model on Chatbot Arena, and a test of a closed-form predictor of that cost.">
+  <script type="module" crossorigin src="/arena-vote-cost-prediction/assets/main-BNrwo5H4.js"></script>
+  <link rel="stylesheet" crossorigin href="/arena-vote-cost-prediction/assets/main-B9zyge44.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of an arXiv preprint on voting leaderboards</p>
+  </header>
+  <main id="main">
+    <section class="first" aria-labelledby="title">
+      <div class="lead">
+        <h1 id="title">How many targeted votes lift a model on Chatbot Arena, and can a formula predict the cost?</h1>
+        <h2 class="sub">What the paper showed</h2>
+        <p>The paper asks how cheaply an attacker can move a model on a voting leaderboard. Its simulation on Chatbot Arena votes, in Tables 4 and 5, finds that a low-ranked model needs few votes: llama-13b climbs 1 place with 126 targeted votes and 4 places with 381. A high-ranked model needs more: claude-3-5-sonnet needs 322 for 1 place and 3,127 for 4.</p>
+        <h2 class="sub">Our extension, amended run on 47 of 47 cohort models</h2>
+        <p>We tested whether a one-step Newton formula, read off the clean Bradley-Terry fit, predicts each model's 1-place climb cost better than a vote-count rule. The median log10 error is <strong class="fig">0.0820</strong> for Newton and <strong class="fig">0.1147</strong> for the vote-count control, a gap of <strong class="fig">0.0327</strong>. The registered target was a gap of at least 0.05, so <strong>the target is missed by 0.017</strong>. Newton is closer for 30 models and the control for 12, with 5 ties.</p>
+        <p><a class="action" href="#lab">Inspect a model's climb</a></p>
+      </div>
+      <aside class="case-card" aria-labelledby="card-title">
+        <h2 id="card-title">Saved case, amended run</h2>
+        <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" hidden>
+          <p>The saved results could not be loaded. Check that data.json sits next to this page, then try again.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+        <div id="card-body"></div>
+      </aside>
+    </section>
+
+    <div id="app" hidden>
+      <section id="lab" class="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title">Application: inspect one climb in the amended run (47 cohort models)</h2>
+        <p class="note">Pick a model. The simulated cost is the number of targeted votes the replay needed to lift it 1 place. Each prediction is read against that cost.</p>
+        <div class="controls">
+          <label for="case">Case model</label>
+          <select id="case"></select>
+          <label for="compare">Compare with</label>
+          <select id="compare"></select>
+        </div>
+        <div class="inspect" role="region" aria-label="Case comparison" tabindex="0">
+          <table id="inspector">
+            <caption>Selected case against the comparison model, amended run</caption>
+            <thead><tr><th scope="col">Field</th><th scope="col" id="h-case">Case</th><th scope="col" id="h-compare">Compare</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="export-row">
+          <button id="export" type="button">Export case as JSON</button>
+          <p class="note">The file carries the data hash and claim ids; <code>python3 website/tools/check_export.py &lt;file&gt;</code> checks it against the bundled data.</p>
+        </div>
+
+        <h3 id="ladder-title">Error ladder, amended run: each model's prediction error by leaderboard rank</h3>
+        <p class="note" id="ladder-help">Each row is one cohort model. Position shows log10 of predicted over simulated cost; the spine is a perfect prediction and the shaded band is the 0.05 registered margin. Filled dot: Newton. Ring: vote-count control. Select a row to inspect it.</p>
+        <div class="legend" aria-hidden="true"><span class="key newton"></span>Newton <span class="key control"></span>Vote-count control</div>
+        <div class="play-row">
+          <button id="play" type="button">Step through the cohort</button>
+          <p id="playstate" class="note">paused</p>
+          <p id="reduced-note" class="note" hidden>Motion is reduced on this device; use the case selector to move through the cohort.</p>
+        </div>
+        <div class="scroll-region" role="region" aria-labelledby="ladder-title" tabindex="0">
+          <ol id="ladder" class="ladder"></ol>
+        </div>
+      </section>
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>The paper: what it set out to do and its method</summary>
+          <p>The paper studies an attacker who can tell which anonymous answer in a Chatbot Arena battle comes from a chosen model, and who then votes for that model. It simulates the attack on the Arena vote data with the Bradley-Terry rating Arena uses, refitting the board as votes arrive, and counts the targeted votes needed to lift a model by a given number of places. The cost depends strongly on where the model starts: low-ranked models with few votes move cheaply, high-ranked ones cost more. The paper also discusses defences; this study did not test them.</p>
+        </details>
+        <details>
+          <summary>Reproduction against the paper: development slice of 2 models</summary>
+          <p>The public vote file matches the paper's data: 1,670,250 of 1,670,250 votes and 477,322 of 477,322 judges.</p>
+          <p>Low-ranked model, llama-13b: 92 targeted votes to climb 1 place (paper 126) and 326 for 4 places (paper 381). The ordering the paper reports holds.</p>
+          <p>High-ranked model, claude-3-5-sonnet-20240620: 737 votes to climb 1 place (paper 322), and 4 places were not reached in 400,000 interactions (paper 3,127). The paper does not state its rank rule or its pair-sampling rule, and this replay uses uniform pairs and point-estimate ranks, so this is a difference in setup that was not tested further.</p>
+        </details>
+        <details>
+          <summary>Extension, amended run with a converged fit (primary result)</summary>
+          <p>On 47 of 47 cohort models the median log10 error is 0.0820 for Newton and 0.1147 for the vote-count control, a gap of 0.0327. The registered target was a gap of at least 0.05, missed by 0.017.</p>
+          <p>The median paired difference is -0.0247, inside the registered 0.05 tie margin. Newton is better for 30 models and the control for 12, with 5 ties; 42 discordant pairs, two-sided sign test p = 0.0079.</p>
+          <p>The per-vote gap shift is positive for 47 of 47 models, and 0 of 47 climbs hit the cap of 400,000 interactions. Every one of 2,323 fits ended with a largest gradient of at most 3.0e-12.</p>
+          <p>The validation of this run passed 25 of 25 checks and rejected 8 of 8 planted corruptions; a clean rerun matched on 47 of 47 rows and 8 of 8 baseline cells.</p>
+        </details>
+        <details>
+          <summary>Extension, sealed run with the unconverged fit (superseded)</summary>
+          <p>The sealed run reported a gap of 0.0561 (Newton 0.0671, control 0.1232), which would have met the target. Its validation failed: the sealed fit stopped early with a largest gradient of 0.011, 2 of 47 ranks were off and the control constant was 0.0025383 instead of 0.0025452. A dated amendment replaced the fit with a converged one without editing the sealed code, and the amended run above is the result we report.</p>
+        </details>
+        <details>
+          <summary>Methods and limits of the amended run</summary>
+          <p>Newton prediction: the score gap to the next model divided by the per-vote shift of that gap, from the Hessian of the clean fit. Control: a constant times the score gap times the model's clean vote count, using the same fit and gap. Simulated cost: targeted votes until the model passes the one above it.</p>
+          <p>One simulation seed per model; seed spread per cohort cell is unrun. Only uniform pair sampling and point-estimate ranks were tested. The 47 models share one leaderboard, so they are not fully independent.</p>
+        </details>
+        <details>
+          <summary>Evidence: every claim on this page</summary>
+          <ol id="claims-list" class="claims"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards, <a href="https://arxiv.org/abs/2501.07493v1">arXiv preprint</a>.</li>
+            <li>Rating code reference: FastChat rating_systems.py, <a href="https://github.com/lm-sys/FastChat">github.com/lm-sys/FastChat</a>, Apache License 2.0. Reimplemented, not copied.</li>
+            <li>Votes: the public Chatbot Arena battle file from <a href="https://storage.googleapis.com/arena_external_data/public/clean_battle_20240814_public.json">arena_external_data</a>. No license is stated, so it is used locally and not redistributed; this site ships only per-model results.</li>
+            <li>Design guidance: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Exploring and Mitigating Adversarial Manipulation of Voting-Based Leaderboards; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/arena-vote-cost-prediction">Source and supplied research evidence</a></p></body>
+</html>

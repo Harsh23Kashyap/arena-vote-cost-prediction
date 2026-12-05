@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["leaderboard-climb-prefs"],
+  "steps": [
+    {"name": "select a case model", "actions": [{"select": ["#case", "gpt-4o-2024-05-13"]}], "expect": [{"text": ["#h-case", "gpt-4o-2024-05-13"]}, {"text": [".card-model", "gpt-4o-2024-05-13"]}]},
+    {"name": "compare with another model", "actions": [{"select": ["#compare", "gemini-1.5-pro-exp-0801"]}], "expect": [{"text": ["#h-compare", "gemini-1.5-pro-exp-0801"]}]},
+    {"name": "select a ladder row", "actions": [{"click": ".rung[data-model='gemini-advanced-0514']"}], "expect": [{"text": ["#h-case", "gemini-advanced-0514"]}, {"count": [".rung.selected", 1]}]},
+    {"name": "open the reproduction disclosure", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#reduced-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 6
+}

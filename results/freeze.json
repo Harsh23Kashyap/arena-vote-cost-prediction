@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T23:48:41+0530",
+ "files": {
+  "PROTOCOL.md": "a4ef2961397115947c773bbf236cec6b248d768ab81603af8dc9d3570cbafacb",
+  "environment/pyproject.toml": "e99953518b58d547852c3b809f0edeef92d893bdd145c40200879d90d68c5a35",
+  "environment/uv.lock": "1b83e40fb5a842348d3cb3738999997953148709b306e4e81ad5f8c49d5da5c5",
+  "scripts/aggregate_battles.py": "daeb368ee82db9f80bbc2567868d7a993fbb57227da3f8321e8b17e413ceb1fe",
+  "scripts/run_baseline.py": "73c649c7c7e286576378d0c68a25c0fc86cf87ad80eb0c56da9684cec1b807e5",
+  "scripts/run_extension.py": "1fbb708ceda3be9930cef6e1b901c3c0cf196e8ca21fc87a81d5f13d0190ca68",
+  "src/arena_sim.py": "f9f0a1d0da949f0320ce3edc1ff4461ed695a421b7072a7fe7e0c2cde96fd38b",
+  "tests/test_arena_sim.py": "f807755d1ee236498002db6100b7a6f93833e2af75b89dd24d3bc92a0817c16b",
+  "tests/test_runner_guards.py": "9955c94871272e4ecf2768cdf82b9ffafc2ca0f2402fc1fb40c09de4455dc5f6"
+ }
+}
